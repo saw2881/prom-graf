@@ -1,0 +1,51 @@
+# Prometheus Configuration File
+# Learn more: https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+
+global:
+  # How often to scrape targets (collect metrics)
+  scrape_interval: 15s
+  
+  # How often to evaluate alerting rules
+  evaluation_interval: 15s
+  
+  # Labels to add to all time series and alerts
+  external_labels:
+    monitor: 'prom-graf-learning'
+
+# Alerting configuration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+          # Add alertmanager:9093 when you set up AlertManager
+
+# Load alerting rules from these files
+rule_files:
+  - "alert_rules.yml"
+
+# Scrape configurations - Define what to monitor
+scrape_configs:
+  
+  # ==========================================
+  # LESSON 1: Prometheus monitors itself!
+  # ==========================================
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+    # Metrics available at: http://localhost:9090/metrics
+
+  # ==========================================
+  # LESSON 2: Monitor our sample Python app
+  # ==========================================
+  - job_name: 'sample-app'
+    static_configs:
+      - targets: ['sample-app:8000']
+    # We'll see custom metrics from our app here
+
+  # ==========================================
+  # LESSON 3: Monitor system metrics
+  # ==========================================
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['node-exporter:9100']
+    # CPU, memory, disk metrics from the host

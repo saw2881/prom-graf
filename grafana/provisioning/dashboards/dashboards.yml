@@ -1,0 +1,14 @@
+# Grafana Dashboard Provisioning
+# This automatically loads dashboards from the specified folder
+
+apiVersion: 1
+
+providers:
+  - name: 'Learning Dashboards'
+    orgId: 1
+    folder: 'Learning'
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /etc/grafana/provisioning/dashboards
